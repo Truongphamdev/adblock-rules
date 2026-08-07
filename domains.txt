@@ -1,0 +1,4 @@
+# Tên miền thuần trích từ bộ luật — dán tay vào Denylist của dịch vụ DNS.
+# Đây là artifact dán tay, KHÔNG phải danh sách để đăng ký (FR-008 chỉ có một).
+# Sinh tự động từ luật mạng dạng ||host^ — không sửa tay file này.
+#

@@ -1,0 +1,58 @@
+! Title: AdBlock Rules — Mobile
+! Version: 2026.08.07.1
+! Last modified: 2026-08-07
+! Expires: 1 days
+! Homepage: https://truongphamdev.github.io/adblock-rules/
+! Licence: GPL-3.0-only
+! Rules: 5 network, 5 cosmetic, 0 exception
+!
+! Bộ luật tự soạn cho trang Việt. Đây là LỚP VÁ chồng lên danh sách mặc định
+! của extension, không phải bản thay thế — hãy giữ nguyên các danh sách mặc định.
+! Giới hạn đã biết & quyền riêng tư: https://truongphamdev.github.io/adblock-rules/privacy-and-limits
+
+! ============================================================
+! LUẬT NGOẠI LỆ (@@) — gỡ chặn nhầm cho từng trang (FR-004)
+! Trang nào vỡ vì bộ luật → thêm @@ ở đây kèm lý do, thay vì xoá
+! luật gốc. Hiện chưa có ca nào.
+!
+! Mẫu: @@||bank.example^$document
+! ============================================================
+
+! ============================================================
+! TRANG PHIM — chống popup/popunder khi bấm play (P-04, FR-003)
+! Đo nền 2026-08-07, nguồn: lịch sử duyệt web của chính chủ.
+! ABPVN không bật được trong uBO trên Orion, nên lớp vá này phủ
+! luôn phần popup mà bình thường ABPVN sẽ gánh.
+! Các trang này XOAY TÊN MIỀN liên tục nên dùng entity ".*"
+! (khớp mọi đuôi: motphimw.blue / .fm / .sh đều dính).
+! ============================================================
+
+! Họ motphim — bản đã gặp: motphimw.blue, motphim.film, motphimw.fm,
+! motphimc.sh, motphimz.ac. Popup khi chạm vào trình phát.
+! nowoif = chặn window.open ngoài ý muốn; $popup = chặn tab popup.
+motphimw.*,motphim.*,motphimc.*,motphimz.*##+js(nowoif)
+*$popup,domain=motphimw.*|motphim.*|motphimc.*|motphimz.*
+
+! Họ motchill — bản đã gặp: motchille.tv, motchillv.now
+motchille.*,motchillv.*##+js(nowoif)
+*$popup,domain=motchille.*|motchillv.*
+
+! phimnhua — bản đã gặp: phimnhua.online, video.phimnhua.com
+phimnhua.*##+js(nowoif)
+*$popup,domain=phimnhua.*
+
+! ============================================================
+! TRỰC TIẾP BÓNG ĐÁ — chống popup/popunder (P-04, FR-003)
+! Đo nền 2026-08-07, nguồn: lịch sử duyệt web của chính chủ.
+! Hai họ trang xoay CẢ nhãn lẫn đuôi tên miền (xoilacxtl.tv,
+! xoilaczmmz.tv, rakhoixj.cc…) — liệt kê các gốc đã gặp bằng
+! entity; bản xoay mới thêm theo docs/maintainer-workflow.md.
+! ============================================================
+
+! Họ xoilac — bản đã gặp trong lịch sử 2026-08
+xoilac365xf.*,xoilacxtl.*,xoilaczmmz.*,xoilac365xe.*,xoilaczxe.*,xoilacztw.*,xoilaczhhz.*,xoilaccn.*,xoilaccl.*,xoilacce.*,xoilacci.*,xoilaczttz.*,xoilaczppz.*,xoilaccr.*,xoilacyyw.*##+js(nowoif)
+*$popup,domain=xoilac365xf.*|xoilacxtl.*|xoilaczmmz.*|xoilac365xe.*|xoilaczxe.*|xoilacztw.*|xoilaczhhz.*|xoilaccn.*|xoilaccl.*|xoilacce.*|xoilacci.*|xoilaczttz.*|xoilaczppz.*|xoilaccr.*|xoilacyyw.*
+
+! Họ rakhoi — bản đã gặp: rakhoixj/xo/ik/id/in/ip/io (.cc)
+rakhoixj.*,rakhoixo.*,rakhoiik.*,rakhoiid.*,rakhoiin.*,rakhoiip.*,rakhoiio.*##+js(nowoif)
+*$popup,domain=rakhoixj.*|rakhoixo.*|rakhoiik.*|rakhoiid.*|rakhoiin.*|rakhoiip.*|rakhoiio.*
