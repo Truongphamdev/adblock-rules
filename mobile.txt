@@ -1,10 +1,10 @@
 ! Title: AdBlock Rules — Mobile
-! Version: 2026.08.07.1
+! Version: 2026.08.07.2
 ! Last modified: 2026-08-07
 ! Expires: 1 days
 ! Homepage: https://truongphamdev.github.io/adblock-rules/
 ! Licence: GPL-3.0-only
-! Rules: 5 network, 5 cosmetic, 0 exception
+! Rules: 5 network, 6 cosmetic, 0 exception
 !
 ! Bộ luật tự soạn cho trang Việt. Đây là LỚP VÁ chồng lên danh sách mặc định
 ! của extension, không phải bản thay thế — hãy giữ nguyên các danh sách mặc định.
@@ -56,3 +56,14 @@ xoilac365xf.*,xoilacxtl.*,xoilaczmmz.*,xoilac365xe.*,xoilaczxe.*,xoilacztw.*,xoi
 ! Họ rakhoi — bản đã gặp: rakhoixj/xo/ik/id/in/ip/io (.cc)
 rakhoixj.*,rakhoixo.*,rakhoiik.*,rakhoiid.*,rakhoiin.*,rakhoiip.*,rakhoiio.*##+js(nowoif)
 *$popup,domain=rakhoixj.*|rakhoixo.*|rakhoiik.*|rakhoiid.*|rakhoiin.*|rakhoiip.*|rakhoiio.*
+
+! ============================================================
+! YOUTUBE qua trình duyệt (US2 + yêu cầu phát nền 2026-08-07)
+! ============================================================
+
+! Phát nền: YouTube web tự TẠM DỪNG video khi màn hình tắt/chuyển app
+! bằng cách nghe sự kiện visibilitychange — aeld vô hiệu listener đó.
+! THỬ NGHIỆM trên lớp tương thích extension của Orion (C-09): nếu lớp
+! này chưa hỗ trợ scriptlet thì luật bị bỏ qua trong im lặng, không hại
+! gì — fail-open. Đường chính vẫn là tính năng phát nền có sẵn của Orion.
+m.youtube.com,www.youtube.com,youtube.com##+js(aeld, visibilitychange)
